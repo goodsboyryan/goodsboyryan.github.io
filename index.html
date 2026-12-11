@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雜男萊恩 商業合作說明</title>
+<meta name="claude:search" content="A brand collaboration proposal and rate card web page for a Taiwanese designer and everyday-objects creator, styled like a modern business-proposal slide deck with light grey panels, black cards and neon yellow accents. Brands can browse short-video and post packages with prices, timelines, audience profile, workflow steps, past sponsored Reels, channels and contact email. Also called a media kit or sponsorship price list.">
+<meta name="description" content="雜男萊恩 商業合作說明：短影音、平面貼文合作方案與報價、合作時程、受眾輪廓、合作流程與過去案例。">
+<meta property="og:title" content="雜男萊恩 商業合作說明">
+<meta property="og:description" content="短影音與平面貼文合作方案、報價、時程與合作案例。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111'/%3E%3Ctext x='50' y='74' font-size='70' text-anchor='middle' fill='%23E6F000' font-family='Arial' font-weight='700'%3E*%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E2E2DF;
+  --panel:#F4F4F1;
+  --chip:#E6E6E3;
+  --ink:#141414;
+  --ink-2:#5C5C58;
+  --black:#121212;
+  --on-black:#F4F4F1;
+  --on-black-2:#A3A39E;
+  --yellow:#E6F000;
+  --on-yellow:#141414;
+  --line:#D3D3CF;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101010;
+    --panel:#1B1B1B;
+    --chip:#262626;
+    --ink:#EDEDEA;
+    --ink-2:#A3A39E;
+    --black:#000000;
+    --on-black:#F4F4F1;
+    --on-black-2:#9C9C97;
+    --line:#2E2E2E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101010;
+  --panel:#1B1B1B;
+  --chip:#262626;
+  --ink:#EDEDEA;
+  --ink-2:#A3A39E;
+  --black:#000000;
+  --on-black:#F4F4F1;
+  --on-black-2:#9C9C97;
+  --line:#2E2E2E;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Manrope","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 1rem}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{font-weight:700;font-size:.95rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.brand i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--black);color:var(--yellow);font-style:normal;font-size:1.1rem;line-height:1}
+.nav{display:flex;gap:1.5rem;font-size:.85rem;color:var(--ink-2)}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--ink)}
+@media (max-width:860px){.nav{display:none}}
+.pill-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1.2rem;
+  border-radius:999px;background:var(--yellow);color:var(--on-yellow);font-weight:700;font-size:.92rem;text-decoration:none;
+}
+.pill-btn.dark{background:var(--black);color:var(--on-black)}
+.pill-btn:hover{filter:brightness(.95)}
+
+/* slide panels */
+.slide{background:var(--panel);border-radius:28px;padding:clamp(1.25rem,3.5vw,2.75rem);margin-bottom:1rem}
+.meta{display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;color:var(--ink-2);margin-bottom:clamp(1.5rem,4vw,3rem)}
+.meta span:nth-child(2),.meta span:nth-child(3){display:none}
+@media (min-width:700px){.meta span:nth-child(2),.meta span:nth-child(3){display:inline}}
+
+.display{
+  margin:0;font-weight:500;letter-spacing:-.045em;line-height:.95;
+  font-size:clamp(2.8rem,8.5vw,7rem);
+}
+.display.md{font-size:clamp(2.4rem,6vw,4.75rem)}
+.zh-sub{margin:.75rem 0 0;font-size:1.05rem;font-weight:700;letter-spacing:.02em}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem;align-items:start}
+.hero-left p{margin:0;font-size:.95rem;color:var(--ink-2);max-width:18em;line-height:1.6}
+.hero-left p b{color:var(--ink);font-weight:700}
+.stats{display:flex;gap:2rem;margin-top:1.75rem}
+.stat .v{font-size:2rem;font-weight:600;letter-spacing:-.03em;line-height:1}
+.stat .k{font-size:.78rem;color:var(--ink-2);margin-top:.35rem}
+.hero-title{text-align:right}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-title{text-align:left;order:-1}}
+
+.band{
+  position:relative;overflow:hidden;margin-top:2rem;border-radius:22px;background:var(--black);color:var(--on-black);
+  padding:1.5rem;min-height:220px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1.5rem;align-items:end;
+}
+.band::before{ /* abstract sphere */
+  content:"";position:absolute;width:520px;height:520px;right:-120px;top:-260px;border-radius:50%;
+  background:radial-gradient(circle at 35% 70%,#6b6b6b 0%,#2a2a2a 35%,#0d0d0d 65%,transparent 72%);
+  opacity:.9;
+}
+.band::after{
+  content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.band > *{position:relative;z-index:1}
+.band .tag{display:inline-block;font-size:.72rem;padding:.25rem .7rem;border-radius:999px;border:1px solid var(--on-black-2);color:var(--on-black-2);margin-bottom:.75rem}
+.band h2{margin:0;font-size:1.35rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.band p{margin:0;font-size:.85rem;color:var(--on-black-2);line-height:1.6}
+.star{
+  position:absolute;z-index:1;top:1rem;right:1.25rem;color:var(--yellow);font-size:3rem;line-height:1;font-weight:700;
+}
+@media (max-width:760px){.band{grid-template-columns:1fr;min-height:0;padding-top:4rem}}
+
+/* index cards */
+.idx{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.idx a{
+  border-radius:22px;padding:1.25rem;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;
+  text-decoration:none;background:var(--chip);color:var(--ink);position:relative;overflow:hidden;
+}
+.idx a:nth-child(1){background:var(--yellow);color:var(--on-yellow)}
+.idx a:nth-child(3){background:var(--black);color:var(--on-black)}
+.idx a:nth-child(3)::before{
+  content:"";position:absolute;width:260px;height:260px;border-radius:50%;left:30%;top:10%;
+  border:1px solid rgba(255,255,255,.18);
+}
+.idx h3{margin:0;font-size:.95rem;font-weight:700}
+.idx p{margin:.35rem 0 0;font-size:.82rem;opacity:.75;line-height:1.55}
+.idx .n{font-size:clamp(3rem,6vw,4.5rem);font-weight:500;letter-spacing:-.05em;line-height:1;position:relative}
+.idx a:hover .n{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media (max-width:860px){.idx{grid-template-columns:1fr 1fr}.idx a{min-height:190px}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.8fr 1.6fr;gap:2.5rem;align-items:center}
+.blob{display:grid;gap:.5rem}
+.blob span{
+  display:block;aspect-ratio:1.5/1;border-radius:40% 40% 18px 18px;background:
+  radial-gradient(ellipse at 50% 120%,#8a8a8a 0%,#353535 40%,#0e0e0e 75%);
+}
+.blob span:last-child{border-radius:18px 18px 40% 40%;background:radial-gradient(ellipse at 50% -20%,#9a9a9a 0%,#3b3b3b 40%,#0e0e0e 75%)}
+.about-copy{display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem;margin-top:1.75rem}
+.about-copy .lead{font-weight:700;font-size:1.05rem;line-height:1.5;margin:0}
+.about-copy p{margin:0 0 .35rem;font-size:.95rem;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:.25rem .9rem;border-radius:999px;border:1px solid var(--ink);font-size:.82rem;font-weight:600;text-decoration:none}
+.chip.y{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+a.chip:hover{background:var(--ink);color:var(--panel)}
+@media (max-width:860px){.about-grid,.about-copy{grid-template-columns:1fr}.blob{grid-template-columns:1fr 1fr;max-width:420px}}
+
+/* section heads */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2rem}
+.head .side{max-width:22em;font-size:.9rem;color:var(--ink-2)}
+.head .side b{display:block;color:var(--ink);font-size:1rem;margin-bottom:.2rem}
+
+/* plans */
+.group{margin-top:2.25rem}
+.group:first-of-type{margin-top:0}
+.group-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .9rem;margin-bottom:.9rem}
+.group-h h3{margin:0;font-size:1.15rem;font-weight:700}
+.group-h span{font-size:.82rem;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.card{border-radius:22px;padding:1.4rem;background:var(--chip);display:flex;flex-direction:column;min-height:230px}
+.card.y{background:var(--yellow);color:var(--on-yellow)}
+.card.k{background:var(--black);color:var(--on-black)}
+.card .lab{font-size:.75rem;font-weight:700;opacity:.7}
+.card h4{margin:.4rem 0 0;font-size:1.02rem;font-weight:700;line-height:1.5}
+.card .fine{margin:.6rem 0 0;font-size:.82rem;line-height:1.6;opacity:.75}
+.card .price{margin-top:auto;padding-top:1.25rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .5rem}
+.card .amt{font-size:clamp(2.2rem,4vw,3rem);font-weight:500;letter-spacing:-.045em;line-height:1}
+.card .plus{font-weight:700;font-size:.95rem}
+.card .unit{font-size:.9rem;opacity:.75}
+.note{margin:.9rem 0 0;font-size:.85rem;color:var(--ink-2)}
+.tax{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;padding:.35rem .9rem;border-radius:999px;background:var(--yellow);color:var(--on-yellow)}
+
+/* timeline + audience */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.duo .slide{margin:0}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.time{display:grid;gap:.75rem}
+.time .row{display:flex;justify-content:space-between;align-items:end;gap:1rem;border-radius:20px;padding:1.2rem 1.3rem;background:var(--chip)}
+.time .row:first-child{background:var(--black);color:var(--on-black)}
+.time .row h4{margin:0;font-size:1rem;font-weight:700}
+.time .row p{margin:.2rem 0 0;font-size:.82rem;opacity:.75}
+.time .big{font-size:2.6rem;font-weight:500;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.time .big small{font-size:1rem;margin-left:.15rem}
+.split{display:flex;height:64px;border-radius:18px;overflow:hidden;gap:4px}
+.split div{display:flex;align-items:center;justify-content:space-between;padding:0 1rem;font-weight:700;border-radius:18px}
+.split .m{flex:55;background:var(--black);color:var(--on-black)}
+.split .f{flex:45;background:var(--yellow);color:var(--on-yellow)}
+.split b{font-size:1.5rem;font-weight:600;letter-spacing:-.03em}
+.age{margin-top:1.25rem;border-radius:20px;background:var(--chip);padding:1.2rem 1.3rem;display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.age .big{font-size:2.6rem;font-weight:500;letter-spacing:-.04em;line-height:1}
+.age .big small{font-size:1rem;margin-left:.15rem}
+.age p{margin:0;font-size:.85rem;color:var(--ink-2)}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.steps li{border-radius:22px;padding:1.3rem;background:var(--chip);display:flex;flex-direction:column;gap:.75rem;min-height:260px}
+.steps li:nth-child(2){background:var(--yellow);color:var(--on-yellow)}
+.steps li:nth-child(3){background:var(--black);color:var(--on-black)}
+.steps .n{font-size:3rem;font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:auto;order:3}
+.steps h4{margin:0;font-size:1rem;font-weight:700}
+.steps p{margin:0;font-size:.85rem;line-height:1.65;opacity:.8}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.steps li{min-height:0}}
+
+/* cases */
+.case-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem}
+@media (max-width:860px){.case-grid{grid-template-columns:1fr}}
+.case-grid h3{margin:0 0 .6rem;font-size:1rem;font-weight:700}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.list a{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:52px;padding:.6rem 1rem;
+  border-radius:16px;background:var(--chip);text-decoration:none;font-weight:600;font-size:.95rem;
+}
+.list a:hover{background:var(--black);color:var(--on-black)}
+.list .k{flex:none;font-size:.72rem;font-weight:700;padding:.15rem .65rem;border-radius:999px;background:var(--yellow);color:var(--on-yellow)}
+
+/* contact */
+.contact{background:var(--black);color:var(--on-black);position:relative;overflow:hidden}
+.contact .meta{color:var(--on-black-2)}
+.contact::before{
+  content:"";position:absolute;width:600px;height:600px;border-radius:50%;right:-180px;bottom:-320px;
+  background:radial-gradient(circle at 40% 30%,#5a5a5a 0%,#222 40%,transparent 70%);
+}
+.contact > *{position:relative;z-index:1}
+.contact p{color:var(--on-black-2);max-width:30em;margin:1rem 0 2rem}
+.mail{
+  display:inline-flex;align-items:center;min-height:56px;padding:.75rem 1.6rem;border-radius:999px;
+  background:var(--yellow);color:var(--on-yellow);font-weight:700;font-size:clamp(1rem,2.5vw,1.3rem);text-decoration:none;word-break:break-all;
+}
+.mail:hover{filter:brightness(.95)}
+.contact a:focus-visible{outline-color:var(--yellow)}
+.contact .chips .chip{border-color:var(--on-black-2);color:var(--on-black)}
+.contact .chips a.chip:hover{background:var(--on-black);color:var(--black)}
+.contact .star{top:auto;bottom:1.5rem;right:1.75rem;font-size:4rem}
+footer{font-size:.78rem;color:var(--ink-2);display:flex;justify-content:space-between;padding:1rem .25rem 2.5rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><i aria-hidden="true">*</i>Goods Boy Ryan</a>
+    <nav class="nav" aria-label="頁面導覽">
+      <a href="#plans">合作方案</a>
+      <a href="#schedule">時程與受眾</a>
+      <a href="#process">合作流程</a>
+      <a href="#cases">合作案例</a>
+    </nav>
+    <a class="pill-btn" href="mailto:goodsboyryan@gmail.com?subject=%E5%95%86%E6%A5%AD%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2">聯繫合作</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- 01 cover -->
+  <section class="slide">
+    <div class="meta"><span>Goods Boy Ryan</span><span>雜男萊恩</span><span>商業合作說明</span><span>2026</span></div>
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p><b>設計師／老師</b>／植物及雜物愛好者，對日常物件的選擇近乎偏執。</p>
+        <div class="stats">
+          <div class="stat"><div class="v">25–44</div><div class="k">主要受眾年齡</div></div>
+          <div class="stat"><div class="v">55%</div><div class="k">男性受眾比例</div></div>
+        </div>
+      </div>
+      <div class="hero-title">
+        <h1 class="display">Collab<br>-Proposal</h1>
+        <p class="zh-sub">雜男萊恩 商業合作說明</p>
+      </div>
+    </div>
+    <div class="band">
+      <span class="star" aria-hidden="true">*</span>
+      <div>
+        <span class="tag">Brand Collaboration</span>
+        <h2>短影音、平面貼文<br>合作方案 2026</h2>
+      </div>
+      <p>Reels＋限時動態、FB＋IG 貼文與廣告主權限，報價皆為未稅價格。</p>
+      <p>就曰設計 &amp; 朋棚負責人，內容橫跨 IG、YouTube、Facebook 與小紅書。</p>
+    </div>
+  </section>
+
+  <!-- index -->
+  <section class="slide" aria-label="目錄">
+    <div class="meta"><span>Goods Boy Ryan</span><span>Contents</span><span>目錄</span><span>2026</span></div>
+    <div class="idx">
+      <a href="#plans"><div><h3>合作方案</h3><p>短影音、平面貼文與加購項目報價</p></div><span class="n">01</span></a>
+      <a href="#schedule"><div><h3>時程與受眾</h3><p>製作時間與粉絲輪廓</p></div><span class="n">02</span></a>
+      <a href="#process"><div><h3>合作流程</h3><p>從提供內容到發布前確認</p></div><span class="n">03</span></a>
+      <a href="#contact"><div><h3>聯繫方式</h3><p>寄信討論合作細節</p></div><span class="n">04</span></a>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="slide" id="about">
+    <div class="meta"><span>Goods Boy Ryan</span><span>About</span><span>關於雜男萊恩</span><span>2026</span></div>
+    <div class="about-grid">
+      <div class="blob" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h2 class="display md">Introducing<br>Goods Boy Ryan</h2>
+        <div class="about-copy">
+          <p class="lead">關於<br>雜男萊恩</p>
+          <div>
+            <p>設計師／老師／植物及雜物愛好者，</p>
+            <p>對日常物件的選擇近乎偏執，但是個生活白痴。</p>
+            <p>也是就曰設計 &amp; 朋棚的負責人。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip">就曰設計</span>
+          <span class="chip">朋棚</span>
+          <a class="chip y" href="https://www.instagram.com/goods_boy_ryan/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- plans -->
+  <section class="slide" id="plans">
+    <div class="meta"><span>Goods Boy Ryan</span><span>Plans</span><span>合作方案</span><span>2026</span></div>
+    <div class="head">
+      <h2 class="display md">Collaboration<br>Plans</h2>
+      <div class="side"><b>合作方案與報價</b>如有其他合作的方式，歡迎提出與我們討論。<div style="margin-top:.75rem"><span class="tax">以下報價皆為未稅</span></div></div>
+    </div>
+
+    <div class="group">
+      <div class="group-h"><h3>短影音合作方案</h3><span>IG／YT／FB</span></div>
+      <div class="cards">
+        <article class="card y">
+          <span class="lab">方案一</span>
+          <h4>Reels＋限時動態＋廣告主權限 1 個月</h4>
+          <div class="price"><span class="amt">$40,000</span><span class="plus">＋ 10% 分潤</span></div>
+        </article>
+        <article class="card k">
+          <span class="lab">方案二</span>
+          <h4>Reels＋限時動態＋廣告主權限 1 個月</h4>
+          <div class="price"><span class="amt">$60,000</span></div>
+        </article>
+        <article class="card">
+          <span class="lab">加購</span>
+          <h4>Reels 影片全媒體廣告授權（含再製乙次）</h4>
+          <p class="fine">提供乙次於頁面上以證言方式露出，可用於電子報、促銷推播⋯等管道。若有其他曝光需求需請事前提出額外討論。</p>
+          <div class="price"><span class="amt">$10,000</span></div>
+        </article>
+      </div>
+      <p class="note">報價已包含產品，如產品需寄回再請事前確認（如有需要討論歡迎再與我們討論）。</p>
+    </div>
+
+    <div class="group">
+      <div class="group-h"><h3>平面貼文合作方案</h3><span>Ryan Hong 個人帳號</span></div>
+      <div class="cards">
+        <article class="card k">
+          <span class="lab">貼文</span>
+          <h4>FB＋IG 貼文＋廣告主權限 30 天</h4>
+          <div class="price"><span class="amt">$20,000</span><span class="plus">＋ 10% 分潤</span></div>
+        </article>
+        <article class="card">
+          <span class="lab">限時動態</span>
+          <h4>FB＋IG 限時動態</h4>
+          <div class="price"><span class="amt">$5,000</span><span class="unit">／則</span></div>
+        </article>
+        <article class="card y">
+          <span class="lab">廣告主權限加購</span>
+          <h4>廣告主權限</h4>
+          <p class="fine">最多延長 6 個月</p>
+          <div class="price"><span class="amt">$5,000</span><span class="unit">／月</span></div>
+        </article>
+      </div>
+      <p class="note">報價已包含產品，如產品需寄回再請事前確認。</p>
+    </div>
+  </section>
+
+  <!-- schedule + audience -->
+  <div class="duo" id="schedule">
+    <section class="slide">
+      <div class="meta"><span>Timeline</span><span>合作時程</span></div>
+      <h2 class="display md" style="margin-bottom:1.5rem">Timeline</h2>
+      <div class="time">
+        <div class="row"><div><h4>Reels＋限時動態</h4><p>製作需 2–3 週</p></div><span class="big">2–3<small>週</small></span></div>
+        <div class="row"><div><h4>貼文</h4><p>製作約 1 週，將提供 4 張以上照片</p></div><span class="big">1<small>週</small></span></div>
+      </div>
+      <p class="note">以上時程若有需求可提出討論。</p>
+    </section>
+    <section class="slide">
+      <div class="meta"><span>Audience</span><span>受眾輪廓</span></div>
+      <h2 class="display md" style="margin-bottom:1.5rem">Audience</h2>
+      <div class="split" role="img" aria-label="男性 55%，女性 45%">
+        <div class="m"><span>男</span><b>55%</b></div>
+        <div class="f"><span>女</span><b>45%</b></div>
+      </div>
+      <div class="age"><p>主要年齡分佈</p><span class="big">25–44<small>歲</small></span></div>
+    </section>
+  </div>
+
+  <!-- process -->
+  <section class="slide" id="process">
+    <div class="meta"><span>Goods Boy Ryan</span><span>Workflow</span><span>合作流程</span><span>2026</span></div>
+    <div class="head">
+      <h2 class="display md">Workflow</h2>
+      <div class="side"><b>合作流程</b>每個階段都有確認時間點，讓內容一次到位。</div>
+    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><h4>提供宣傳內容</h4><p>請協助提供需要宣傳的內容，如有任何拍攝需求請務必於拍攝前提供，若未於拍攝前提供恕不重拍。</p></li>
+      <li><span class="n">02</span><h4>確認腳本</h4><p>拍攝前提供腳本確認內容，需修改請於腳本階段溝通完畢，拍攝將依腳本進行（會視現場情況微幅調整）。</p></li>
+      <li><span class="n">03</span><h4>發布前確認</h4><p>發布前 1–2 天提供文字及影片確認，請協助確認資訊是否正確，若已發布貼文恕不修改。</p></li>
+      <li><span class="n">04</span><h4>折扣碼與抽獎</h4><p>若品牌方有提供折扣碼或相關抽獎商品，再麻煩提前與我們告知喔！</p></li>
+    </ol>
+  </section>
+
+  <!-- cases -->
+  <section class="slide" id="cases">
+    <div class="meta"><span>Goods Boy Ryan</span><span>Works</span><span>過去合作案例</span><span>2026</span></div>
+    <div class="head">
+      <h2 class="display md">Selected<br>Works</h2>
+      <div class="side"><b>過去合作案例參考</b>點擊前往 Instagram 觀看。</div>
+    </div>
+    <div class="case-grid">
+      <div>
+        <h3>產品合作</h3>
+        <ul class="list">
+          <li><a href="https://www.instagram.com/p/DEFTECJT_tc/" target="_blank" rel="noopener">Morus V6 手持式電子衣櫥<span class="k">Reels</span></a></li>
+          <li><a href="https://www.instagram.com/p/DCWk78Ytft6/" target="_blank" rel="noopener">ONF 透黑版 MIST O+ 植霧光<span class="k">Reels</span></a></li>
+          <li><a href="https://www.instagram.com/p/DBYw1q7MVYz/" target="_blank" rel="noopener">1% 植物關鍵<span class="k">Reels</span></a></li>
+          <li><a href="https://www.instagram.com/p/C0ibg8WP2sw/" target="_blank" rel="noopener">Unipapa Flip 兩用燙衣鏡<span class="k">Reels</span></a></li>
+          <li><a href="https://www.instagram.com/p/C3WqB3rvF-U/" target="_blank" rel="noopener">ROLLO 滾珠筆筒<span class="k">Reels</span></a></li>
+          <li><a href="https://www.instagram.com/p/C13YhwUPzJf/" target="_blank" rel="noopener">Paceway 磁吸捲捲線<span class="k">Reels</span></a></li>
+          <li><a href="https://www.instagram.com/p/DCy5y7zTx3Q/?img_index=1" target="_blank" rel="noopener">Zenlet 井井傘座<span class="k">圖文</span></a></li>
+          <li><a href="https://www.instagram.com/p/Cqaj3m4vwBz/?img_index=1" target="_blank" rel="noopener">木質世界地圖<span class="k">圖文</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>課程推廣合作</h3>
+        <ul class="list">
+          <li><a href="https://www.instagram.com/reel/DATBZ0gvbBw/" target="_blank" rel="noopener">真作品無職轉生<span class="k">Reels</span></a></li>
+          <li><a href="https://www.instagram.com/reel/C8Ryj_pv1GJ/" target="_blank" rel="noopener">行銷設計雙重輸出<span class="k">Reels</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="slide contact" id="contact">
+    <div class="meta"><span>Goods Boy Ryan</span><span>Contact</span><span>聯繫方式</span><span>2026</span></div>
+    <span class="star" aria-hidden="true">*</span>
+    <h2 class="display md">Get in Touch</h2>
+    <p>非常感謝您的肯定！如有任何需要討論的，都歡迎再與我們討論！</p>
+    <a class="mail" href="mailto:goodsboyryan@gmail.com?subject=%E5%95%86%E6%A5%AD%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2">goodsboyryan@gmail.com</a>
+    <div class="chips" style="margin-top:2rem">
+      <a class="chip" href="https://www.instagram.com/goods_boy_ryan/" target="_blank" rel="noopener">雜男萊恩 Instagram</a>
+      <a class="chip" href="https://www.instagram.com/ryan770317/" target="_blank" rel="noopener">Ryan Hong 個人 Instagram</a>
+      <a class="chip" href="https://www.facebook.com/rrryanhong" target="_blank" rel="noopener">Ryan Hong 個人 Facebook</a>
+      <a class="chip" href="https://www.youtube.com/@goodsboyryan" target="_blank" rel="noopener">YouTube</a>
+      <a class="chip" href="https://www.xiaohongshu.com/user/profile/5c813ca10000000010027103" target="_blank" rel="noopener">小紅書</a>
+    </div>
+  </section>
+
+  <footer><span>© 雜男萊恩／就曰設計</span><span>2026</span></footer>
+</main>
+</body>
+</html>
