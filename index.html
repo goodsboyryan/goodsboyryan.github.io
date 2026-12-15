@@ -49,8 +49,10 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10
 
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem}
 .brand{font-weight:700;font-size:1rem;letter-spacing:.08em;text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.brand img{display:block;height:34px;width:auto}
+.hero h1 .logo{display:block;height:clamp(84px,10vw,124px);width:auto}
 .brand i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--black);color:var(--yellow);font-style:normal;font-size:1.15rem;line-height:1;font-family:Manrope,sans-serif}
 .nav{display:flex;gap:1.5rem;font-size:.88rem;color:var(--ink-2)}
 .nav a{text-decoration:none}
@@ -209,7 +211,7 @@ footer{font-size:.8rem;color:var(--ink-2);text-align:center;padding:1rem 0 2.5re
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top"><i aria-hidden="true">*</i>雜男萊恩</a>
+    <a class="brand" href="#top"><img src="logo.png" alt="雜男萊恩 GoodsBoy Ryan" width="364" height="149"></a>
     <nav class="nav" aria-label="頁面導覽">
       <a href="#pricing">合作方案</a>
       <a href="#schedule">時程與受眾</a>
@@ -225,7 +227,7 @@ footer{font-size:.8rem;color:var(--ink-2);text-align:center;padding:1rem 0 2.5re
   <!-- hero -->
   <section class="panel">
     <div class="hero">
-      <h1>雜男萊恩<span>商業合作報價</span></h1>
+      <h1><img class="logo" src="logo.png" alt="雜男萊恩 GoodsBoy Ryan" width="364" height="149"><span>商業合作報價</span></h1>
       <div class="intro">
         <p>設計師／老師／植物及雜物愛好者，<br>對日常物件的選擇近乎偏執，但是個生活白痴。<br>也是就曰設計 &amp; 朋棚的負責人。</p>
         <div class="cta">
