@@ -69,8 +69,10 @@ const Core=(()=>{
     p.text=next}
   /* 客戶拿到的內容：只有口白。內部備註、拍攝畫面、重點標記都不在裡面 */
   const lines=p=>p.text.split('\n').map((raw,i)=>({raw,t:bare(raw.replace(paren,'')).trim(),i})).filter(x=>!isN(x.raw)&&(x.t||!x.raw.trim())).map(({t,i})=>({t,i}));
-  const forClient=p=>({name:p.name,ver:p.ver,rev:p.rev,lock:p.lock,lines:lines(p),copy:p.copy&&p.copy.sent?p.copy.items.map(({name,text})=>({name,text})):null,
-    ops:p.ops.map(({i,from,who,text,st,re})=>({i,all:!from,who,text,st,re}))});
+  /* 客戶只看 IG／FB 貼文，限動和 YouTube 不給客戶 */
+  const forCopy=x=>/貼文/.test(x.name);
+  const forClient=p=>({name:p.name,ver:p.ver,rev:p.rev,lock:p.lock,lines:lines(p),copy:p.copy&&p.copy.sent?p.copy.items.filter(forCopy).filter(x=>x.text.trim()).map(({name,text})=>({name,text})):null,
+    ops:p.ops.map(({i,from,who,text,st,re,c,cf})=>({i,all:!from&&!c,who,text,st,re,c:c||'',cf:cf||''}))});
   const pend=p=>p.ops.filter(o=>o.st=='p').length;
   const team={
     get(){},
@@ -87,6 +89,9 @@ const Core=(()=>{
     cget(){},
     ccomment(p,a,c){if(p.lock)fail('腳本已經確認，不能再留言');const text=str(a.text,2000).trim(),who=str(a.who,40).trim();
       if(!text)fail('還沒有寫留言');if(!who)fail('請填你的名字');if(p.ops.length>=300)fail('留言數量已達上限，請直接聯絡萊恩團隊');
+      if(a.c){const it=p.copy&&p.copy.sent&&p.copy.items.find(x=>x.name===a.c&&forCopy(x));const cf=str(a.cf,2000).trim();
+        if(!it||(cf&&!it.text.split('\n').some(l=>l.trim()===cf)))fail('文案剛剛更新了，請重新整理頁面再留言');
+        p.ops.push({id:c.id(),who,i:-1,from:'',c:it.name,cf,text,st:'p',re:'',at:c.now()});return true}
       let i=-1,from='';if(!a.all){const l=lines(p).find(x=>x.i===a.i&&x.t&&x.t===a.t);if(!l)fail('腳本剛剛更新了，請重新整理頁面再留言');i=l.i;from=p.text.split('\n')[i]}
       p.ops.push({id:c.id(),who,i,from,text,st:'p',re:'',at:c.now()});return true},
     clock(p,a,c){if(p.lock)return;const who=str(a.who,40).trim();if(!who)fail('請填你的名字');
@@ -94,14 +99,16 @@ const Core=(()=>{
       p.lock={who,at:c.now(),m:0};return true}};
   const run=(set,p,action,a,c)=>{if(!Object.prototype.hasOwnProperty.call(set,action))fail('沒有這個功能');if(set[action](p,a||{},c)){p.seq++;p.dirty=true}return p};
   const row=p=>({id:p.id,name:p.name,lock:!!p.lock,done:!!(p.lock&&p.lock.team),n:pend(p),open:p.open});
-  return{isN,paren,STAR,bare,blank,follow,forClient,lines,pend,team,client,run,row,fail};
+  return{forCopy,isN,paren,STAR,bare,blank,follow,forClient,lines,pend,team,client,run,row,fail};
 })();
 {
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const {isN,paren,STAR,bare}=Core;
+const KEY=/mac|iphone|ipad/i.test((typeof navigator!='undefined'&&(navigator.userAgentData?.platform||navigator.platform))||'')?'⌘B':'Ctrl+B';
 const RX=/IP\d{2}|(?:正負(?:只有)?\s*)?\d[\d,.]*\s*(?:mm|cm|公分|公斤|kg|g|ml|Pa|N|度|組|次|種|倍|折|秒|吋|坪|公尺|小時|分鐘|天|mAh|W|L|%|％|元)(?![a-z])/gi;
 const specs=t=>[...new Set((t.match(RX)||[]).map(x=>x.trim()))];
 const COPY=[];
+
 const LIVE=true,BOOT={mode:'client',k:(location.hash.slice(1)||new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,90)};
 const V={mode:BOOT.mode,k:BOOT.k||'',tab:'w',big:1,form:null,del:null,list:null,p:null,c:null,url:'',err:''};
 let who='';try{who=localStorage.getItem('ryan-script-who')||''}catch{}
@@ -121,15 +128,15 @@ async function flush(){clearTimeout(timer);while(saving)await saving;if(!dirty||
  try{const r=await saving;p.rev=r.rev;for(const o of r.ops)if(!p.ops.some(q=>q.id===o.id))p.ops.push(o);if(dirty===n){dirty=0;st('已儲存')}}catch(e){st('沒有存到');toast(e.message);throw e}finally{saving=null}
  if(dirty)return flush()}
 const linkBox=p=>`<section class="link"><div class="row sp"><h2>客戶網址</h2><span class="tag ${p.open?'k':''}">${p.open?'使用中':'已關閉'}</span></div>${p.open?(p.url?`<div class="row"><input id="url" readonly value="${E(p.url)}" aria-label="客戶網址" style="flex:1 1 260px;width:auto">${B('cpurl','複製網址','k')}${LIVE?`<a class="btn" href="${E(p.url)}" target="_blank" rel="noopener">打開看看</a>`:B('view','打開看看')}</div>${LIVE?'':'<p class="m">這是示範網址，裝好正式版才能傳給客戶。</p>'}`:'<p class="m">還沒有設定客戶用網址，請先回「所有腳本」設定。</p>'):'<p class="m">客戶現在打不開這支腳本。</p>'}<div class="row">${p.open?B('rekey',V.del=='rekey'?'確定更換，舊網址會失效':'更換網址','t')+B('close','關閉網址','t'):B('open','重新開放','k')}</div></section>`;
-const opT=o=>`<div class="op ${o.st}"><b>${E(o.who)}</b>${o.from?`<q>${E(bare(o.from))}</q>`:''}<p>${E(o.text)}</p>${o.st=='p'?`<input id="re-${o.id}" placeholder="回覆客戶（可不填）" aria-label="回覆客戶"><div class="row">${B('done:'+o.id,'處理好了','k')}</div>`:`<p class="m">已處理${o.re?'，回覆：'+E(o.re):''}</p>`}</div>`;
+const opT=o=>`<div class="op ${o.st}"><b>${E(o.who)}</b>${o.c?`<q>文案・${E(o.c)}${o.cf?'：'+E(o.cf):''}</q>`:o.from?`<q>${E(bare(o.from))}</q>`:''}<p>${E(o.text)}</p>${o.st=='p'?`<input id="re-${o.id}" placeholder="回覆客戶（可不填）" aria-label="回覆客戶"><div class="row">${B('done:'+o.id,'處理好了','k')}</div>`:`<p class="m">已處理${o.re?'，回覆：'+E(o.re):''}</p>`}</div>`;
 function aside(p){const q=pend(p),d=p.ops.filter(o=>o.st!='p');return linkBox(p)+(p.ops.length?`<h2 style="margin:22px 0 12px">${q.length?`客戶留言，${q.length} 則待處理`:'客戶留言都處理完了'}</h2>${q.map(opT).join('')}${d.length?`<details><summary class="m" style="min-height:44px;cursor:pointer">處理過的 ${d.length} 則</summary>${d.map(opT).join('')}</details>`:''}`:'')+`<p class="m" style="margin-top:18px">${LIVE?(p.backupAt?`上次備份到雲端：${E(p.backupAt)}<br><a href="${E(p.docUrl)}" target="_blank" rel="noopener">打開 Google 文件</a>`:'還沒有備份，每 10 分鐘會自動備份一次。'):'正式版會自動備份到你們的雲端資料夾。'} ${LIVE?B('backup','立即備份','t'):''}</p>`}
 function list(){if(!V.list)return '<p class="m" style="margin:30px 0">讀取中…</p>';
  return `<div class="row sp" style="margin:20px 0"><h1>腳本</h1>${B('new','寫新腳本','k')}</div>${LIVE&&!V.url?`<div class="form"><label>貼上「客戶用」部署的網址，這樣才能產出客戶網址<input id="cu" placeholder="https:&#47;&#47;script.google.com/…/exec"></label><div>${B('seturl','儲存','k')}</div></div>`:''}${V.list.map(p=>`<div class="case"><h2>${E(p.name)||'未命名'}</h2><div class="row">${p.lock?(p.done?'<span class="tag k">已完成</span>':'<span class="tag k">客戶已確認</span>'):p.n?`<span class="tag y">${p.n} 則客戶留言</span>`:'<span class="tag">撰寫中</span>'}${B('go:'+p.id,'打開')}${V.del==p.id?B('remove:'+p.id,'確定刪除','k'):B('del:'+p.id,'刪除','t')}</div></div>`).join('')||'<p>還沒有腳本，按「寫新腳本」開始。</p>'}`}
 function team(){const p=V.p;if(!p)return list();
  let h=`${B('home','← 所有腳本','t')}<input id="title" value="${E(p.name)}" placeholder="合作案名稱" aria-label="合作案名稱"><nav>${[['w','寫腳本'],['c','大字報'],['t','文案']].map(([k,t])=>B('tab:'+k,t,'',V.tab==k?'aria-current="page"':'')).join('')}</nav>`;
- if(V.tab=='w')h+=`<div class="desk"><section><div class="row sp">${p.lock?`<p><span class="tag k">${p.lock.team?'已完成':'客戶已確認'}</span> <span class="m">${E(p.lock.who)}，${E(p.lock.at)}</span></p>${B('unlock','再修改')}`:`<div class="row">${B('hi','標重點','y')}${B('ins:s','插入畫面（）')}${B('ins:n','插入內部備註')}${p.canFinish?B('finish',V.del=='finish'?'確定標記已完成？':'標記已完成',V.del=='finish'?'k':'t'):''}</div><span class="m" id="st">${dirty?'儲存中…':'已儲存'}</span>`}</div><div class="ed" style="margin-top:18px"><pre id="bk" aria-hidden="true">${back(p)}</pre><textarea id="tx" aria-label="腳本內容" spellcheck="false" ${p.lock?'readonly':''} placeholder="直接打字，或把寫好的腳本整篇貼進來。">${E(p.text)}</textarea></div></section><aside id="side">${aside(p)}</aside></div>`;
+ if(V.tab=='w')h+=`<div class="desk"><section><div class="row sp">${p.lock?`<p><span class="tag k">${p.lock.team?'已完成':'客戶已確認'}</span> <span class="m">${E(p.lock.who)}，${E(p.lock.at)}</span></p>${B('unlock','再修改')}`:`<div class="row">${B('hi','標重點 '+KEY,'y')}${B('ins:s','插入畫面（）')}${B('ins:n','插入內部備註')}${p.canFinish?B('finish',V.del=='finish'?'確定標記已完成？':'標記已完成',V.del=='finish'?'k':'t'):''}</div><span class="m" id="st">${dirty?'儲存中…':'已儲存'}</span>`}</div><div class="ed" style="margin-top:18px"><pre id="bk" aria-hidden="true">${back(p)}</pre><textarea id="tx" aria-label="腳本內容" spellcheck="false" ${p.lock?'readonly':''} placeholder="直接打字，或把寫好的腳本整篇貼進來。">${E(p.text)}</textarea></div></section><aside id="side">${aside(p)}</aside></div>`;
  else if(V.tab=='c'){const c=cards(p),can=LIVE||window===window.top;h+=`<div class="row sp"><p>A4 橫式，共 ${c.length} 張${p.lock?'':'，客戶還沒確認'}</p><div class="row"><label class="row" style="min-height:44px;cursor:pointer"><input type="checkbox" id="auto" style="width:22px;height:22px;accent-color:#2b2b2b" ${p.auto===false?'':'checked'}>數字自動標色</label>${B('big:0','大字','',`aria-pressed="${!V.big}"`)}${B('big:1','特大字','',`aria-pressed="${!!V.big}"`)}${can?B('print','列印','k'):''}</div></div>${can?'':'<p class="m">這個預覽視窗不能列印，正式版可以。</p>'}<div class="sheets">${c.join('')}</div>`}
- else h+=!p.copy?`<p style="margin-bottom:14px">IG／FB 貼文、限時動態、YouTube 標題與說明。AI 還沒有接上，可以先自己寫。</p><div class="row">${B('gen','開始寫文案','k')}${!LIVE&&p.text.includes('QUBE')?B('sample','放入 QUBE 範例文案'):''}</div>`:`<div class="row sp"><p class="m">可以直接改，會自動儲存。</p>${p.copy.sent?`<div class="row"><span class="tag k">客戶看得到</span>${B('hidecopy','先收回','t')}</div>`:B('sendcopy','給客戶看','k')}</div>${p.copy.items.map((c,i)=>`<section class="copy"><div class="row sp"><h2>${E(c.name)}</h2>${B('cp:'+i,'複製')}</div><textarea id="copy-${i}" data-c="${i}" rows="${Math.max(5,c.text.split('\n').length+2)}" aria-label="${E(c.name)}">${E(c.text)}</textarea><p id="w-${i}" class="m">${warn(p,c.text)}</p></section>`).join('')}`;
+ else h+=!p.copy?`<p style="margin-bottom:14px">IG／FB 貼文、限時動態、YouTube 標題與說明。AI 還沒有接上，可以先自己寫。</p><div class="row">${B('gen','開始寫文案','k')}${!LIVE&&p.text.includes('QUBE')?B('sample','放入 QUBE 範例文案'):''}</div>`:`<div class="row sp"><p class="m">可以直接改，會自動儲存。</p>${p.copy.sent?`<div class="row"><span class="tag k">客戶看得到</span><span class="m">只給 IG／FB 貼文</span>${B('hidecopy','先收回','t')}</div>`:B('sendcopy','給客戶看','k')}</div>${p.copy.items.map((c,i)=>`<section class="copy"><div class="row sp"><h2>${E(c.name)}</h2>${B('cp:'+i,'複製')}</div><textarea id="copy-${i}" data-c="${i}" rows="${Math.max(5,c.text.split('\n').length+2)}" aria-label="${E(c.name)}">${E(c.text)}</textarea><p id="w-${i}" class="m">${warn(p,c.text)}</p></section>`).join('')}`;
  return h}
 const z=x=>bare(x).replace(/\s/g,'').toLowerCase(),warn=(p,t)=>{const v=z(p.text),b=specs(t).filter(x=>!v.includes(z(x)));return b.length?`<span class="tag y">腳本裡沒有這些數字：${E(b.join('、'))}</span>`:''};
 const wd=s=>[...s].reduce((a,c)=>a+(/[\x00-\xff]/.test(c)?.58:1),0);
@@ -145,23 +152,34 @@ function cards(p){const W=V.big?12:15,M=V.big?4:5,fs=V.big?7.2:5.5,out=[];let pg
 
 function client(){const c=V.c;if(V.err)return `<div class="doc"><h1>${V.err=='NOTFOUND'?'找不到這個頁面':'打不開'}</h1><p style="margin-top:10px">${V.err=='NOTFOUND'?'網址可能有誤或已經關閉，請跟萊恩團隊確認。':E(V.err)}</p></div>`;if(!c)return '<p class="m">讀取中…</p>';
  const nm=`<label class="m">你的名字<input id="fw" value="${E(who)}" autocomplete="name" maxlength="40"></label>`,form=()=>`<div class="form"><label>留言<textarea id="ft" rows="3" maxlength="2000"></textarea></label>${nm}<div class="row">${B('send','送出','k')}${B('cancel','取消','t')}</div></div>`;
- const on={},vis=new Set(c.lines.filter(l=>l.t).map(l=>l.i)),rest=[];for(const o of c.ops)!o.all&&vis.has(o.i)?(on[o.i]??=[]).push(o):rest.push(o);
+ const on={},vis=new Set(c.lines.filter(l=>l.t).map(l=>l.i)),rest=[];for(const o of c.ops)o.c?0:!o.all&&vis.has(o.i)?(on[o.i]??=[]).push(o):rest.push(o);
  const show=o=>`<div class="fx ${o.st=='p'?'':'d'}"><b>${E(o.who)}・${o.st=='p'?'等萊恩團隊回覆':'已處理'}</b><span>${E(o.text)}</span>${o.re?`<p class="m">萊恩團隊：${E(o.re)}</p>`:''}</div>`;
  const body=c.lines.map((l,j)=>!l.t?(j&&c.lines[j-1].t?'<div class="gap"></div>':''):(c.lock?`<p class="ln">${E(l.t)}</p>`:`<button class="ln" data-a="line:${l.i}" aria-expanded="${V.form===l.i}">${E(l.t)}</button>`)+(c.lock?'':(on[l.i]||[]).map(show).join(''))+(V.form===l.i&&!c.lock?form():'')).join(''),n=c.ops.filter(o=>o.st=='p').length;
- return `<div class="doc"><h1>${E(c.name)}</h1><p class="m" style="margin:8px 0 26px">${c.lock?(c.lock.team?'這一版已定稿，謝謝！':`${E(c.lock.who)} 已於 ${E(c.lock.at)} 確認，謝謝！`):'點任何一句就能留言。'}</p>${c.copy?`<h2>文案</h2>${c.copy.map(x=>`<section class="copy"><h2>${E(x.name)}</h2><p style="white-space:pre-line">${E(x.text)}</p></section>`).join('')}<h2 style="margin:30px 0 14px">腳本</h2>`:''}${body}${c.lock?'':`<div class="end">${rest.map(show).join('')}${V.form=='all'?form():`<div>${B('line:all','整體留言')}</div>`}<p>${n?`還有 ${n} 則留言等萊恩團隊處理，完成後就可以確認。`:'沒有問題的話，請按確認。拍攝會依這一版進行。'}</p>${V.form===null?nm:''}<div>${B('clock','確認腳本','y',n||!vis.size?'disabled':'')}</div></div>`}</div>`}
+ const cps=c.copy&&c.copy.length?c.copy:null,tab=cps&&V.ct=='c'?'c':'s';
+ const cbody=cps?cps.map((x,k)=>{const mine=c.ops.filter(o=>o.c===x.name),used=new Set();const ls=x.text.split('\n');
+  const rows=ls.map((raw,j)=>{const t=raw.trim();if(!t)return j&&ls[j-1].trim()?'<div class="gap"></div>':'';const f='c'+k+'-'+j,hit=used.has(t)?[]:mine.filter(o=>o.cf===t);used.add(t);
+   return (c.lock?`<p class="ln">${E(t)}</p>`:`<button class="ln" data-a="cl:${k}-${j}" aria-expanded="${V.form===f}">${E(t)}</button>`)+(c.lock?'':hit.map(show).join(''))+(V.form===f&&!c.lock?form():'')}).join('');
+  const gen=mine.filter(o=>!o.cf||!ls.some(l=>l.trim()===o.cf)),fa='c'+k+'-a';
+  return `<section class="copy"><h2>${E(x.name)}</h2>${rows}${c.lock?'':`<div style="margin-top:14px">${gen.map(show).join('')}${V.form===fa?form():B('cl:'+k+'-a','對這篇文案留言')}</div>`}</section>`}).join(''):'';
+ const tabs=cps?`<nav>${[['s','腳本'],['c','文案']].map(([k,t])=>`<button data-a="ctab:${k}" ${tab==k?'aria-current="page"':''}>${t}${c.lock?'':(()=>{const m=c.ops.filter(o=>o.st=='p'&&(k=='c'?o.c:!o.c)).length;return m?`<span class="m">（${m}）</span>`:''})()}</button>`).join('')}</nav>`:'';
+ return `<div class="doc"><h1>${E(c.name)}</h1><p class="m" style="margin:8px 0 26px">${c.lock?(c.lock.team?'這一版已定稿，謝謝！':`${E(c.lock.who)} 已於 ${E(c.lock.at)} 確認，謝謝！`):'點任何一句就能留言。'}</p>${tabs}${tab=='c'?cbody:body}${c.lock?'':`<div class="end">${tab=='s'?rest.map(show).join(''):''}${V.form=='all'?form():`<div>${B('line:all','整體留言')}</div>`}<p>${n?`還有 ${n} 則留言等萊恩團隊處理，完成後就可以確認。`:`沒有問題的話，請按確認。拍攝會依這一版${cps?'腳本和文案':''}進行。`}</p>${V.form===null?nm:''}<div>${B('clock',cps?'確認腳本和文案':'確認腳本','y',n||!vis.size?'disabled':'')}</div></div>`}</div>`}
 function draw(top){const pr=$('#proto');if(LIVE)pr.hidden=true;else pr.innerHTML=`<div class="w row sp"><div class="row"><span>原型</span><div class="seg">${B('mode:team','你們的畫面','',`aria-pressed="${V.mode=='team'}"`)}${B('mode:client','客戶的畫面','',`aria-pressed="${V.mode=='client'}"`)}</div></div></div>`;
  $('#app').innerHTML=V.mode=='team'?team():V.mode=='client'?client():'<div class="doc"><h1>請用公司帳號登入</h1><p style="margin-top:10px">這是萊恩團隊的後台。如果你是客戶，請使用我們傳給你的完整網址。</p></div>';if(top)scrollTo(0,0)}
 const loadList=async()=>{V.p=null;V.list=null;draw(true);const r=await call('list');V.list=r.rows;V.url=r.url;draw()};
 const loadClient=async()=>{V.err='';V.form=null;try{V.c=await call('cget',{k:V.k})}catch(e){V.c=null;V.err=e.message}draw()};
 async function cp(t,el){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){el?.select();toast('請手動複製');return}}toast('已複製')}
+const put=(t,i,e,n,sel)=>{t.focus();t.setSelectionRange(i,e);let ok=false;try{ok=document.execCommand('insertText',false,n)}catch{}if(!ok||t.value.slice(i,i+n.length)!==n)t.setRangeText(n,i,e,'end');if(sel)t.setSelectionRange(i,i+n.length)};
 let busy=false;
+document.addEventListener('keydown',ev=>{if(ev.isComposing||ev.altKey||ev.shiftKey||!(ev.metaKey||ev.ctrlKey)||(ev.key||'').toLowerCase()!='b')return;const t=ev.target;if(!t||t.id!='tx'||t.readOnly)return;ev.preventDefault();$('[data-a="hi"]')?.click()});
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled||busy)return;const[a,x]=b.dataset.a.split(':'),p=V.p,v=i=>($(i)?.value||'').trim();let top=false;if(!['del','rekey','finish'].includes(a))V.del=null;
  const act=async(n,arg={})=>{V.p=await call(n,{id:p.id,...arg})};
- if(a=='hi'||a=='ins'){const t=$('#tx');if(a=='ins'){const q=t.selectionStart,s=t.value,pre=q&&s[q-1]!='\n'?'\n':'',post=s[q]&&s[q]!='\n'?'\n':'';t.focus();t.setRangeText(pre+(x=='s'?'（）':'/'.repeat(2)+' ')+post,q,t.selectionEnd);const c=q+pre.length+(x=='s'?1:3);t.setSelectionRange(c,c)}
-  else{let i=t.selectionStart,e=t.selectionEnd,q=t.value;if(i==e){toast('先選取要標的字，再按標重點');t.focus();return}while(/\s/.test(q[i])&&i<e)i++;while(e>i&&/\s/.test(q[e-1]))e--;if(q[i-1]=='*'&&q[e]=='*'){i--;e++}const s=q.slice(i,e),n=/^\*[^*\n]+\*$/.test(s)?s.slice(1,-1):s.split('\n').map(l=>l.trim()&&!isN(l)?'*'+l.replace(/\*/g,'')+'*':l).join('\n');t.focus();t.setRangeText(n,i,e,'select')}
+ if(a=='hi'||a=='ins'){const t=$('#tx');if(a=='ins'){const q=t.selectionStart,s=t.value,pre=q&&s[q-1]!='\n'?'\n':'',post=s[q]&&s[q]!='\n'?'\n':'';put(t,q,t.selectionEnd,pre+(x=='s'?'（）':'/'.repeat(2)+' ')+post);const c=q+pre.length+(x=='s'?1:3);t.setSelectionRange(c,c)}
+  else{let i=t.selectionStart,e=t.selectionEnd,q=t.value;if(i==e){toast('先選取要標的字，再按標重點（'+KEY+'）');t.focus();return}while(/\s/.test(q[i])&&i<e)i++;while(e>i&&/\s/.test(q[e-1]))e--;if(q[i-1]=='*'&&q[e]=='*'){i--;e++}const s=q.slice(i,e),n=/^\*[^*\n]+\*$/.test(s)?s.slice(1,-1):s.split('\n').map(l=>l.trim()&&!isN(l)?'*'+l.replace(/\*/g,'')+'*':l).join('\n');put(t,i,e,n,1)}
   t.dispatchEvent(new Event('input',{bubbles:true}));return}
  if(a=='print'){window.print();return}if(a=='cpurl'){cp(p.url,$('#url'));return}if(a=='cp'){cp(p.copy.items[+x].text);return}
  if(a=='line'){V.form=x=='all'?'all':+x;draw();$('#ft')?.focus();return}
+ if(a=='cl'){V.form='c'+x;draw();$('#ft')?.focus();return}
+ if(a=='ctab'){V.ct=x;V.form=null;draw(true);return}
  busy=true;b.disabled=true;
  try{if(V.mode=='team'&&p)await flush();
  switch(a){
@@ -181,7 +199,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
  case'sendcopy':case'hidecopy':await act('copy',{copy:{...p.copy,sent:a=='sendcopy'}});break;
  case'cancel':V.form=null;break;
  case'send':case'clock':{const w=v('#fw');if(!w){toast('請填你的名字');$('#fw')?.focus();b.disabled=false;return}who=w;try{localStorage.setItem('ryan-script-who',w)}catch{}
-  if(a=='clock'){V.c=await call('clock',{k:V.k,who:w,rev:V.c.rev});top=true}else{const t=v('#ft');if(!t){toast('還沒有寫留言');b.disabled=false;return}V.c=await call('ccomment',{k:V.k,who:w,text:t,all:V.form=='all',i:V.form,t:V.c.lines.find(l=>l.i===V.form)?.t});toast('已送給萊恩團隊')}V.form=null;break}}
+  if(a=='clock'){V.c=await call('clock',{k:V.k,who:w,rev:V.c.rev});top=true}else{const t=v('#ft');if(!t){toast('還沒有寫留言');b.disabled=false;return}if(typeof V.form=='string'&&V.form[0]=='c'){const[k,j]=V.form.slice(1).split('-'),it=V.c.copy[+k];V.c=await call('ccomment',{k:V.k,who:w,text:t,c:it.name,cf:j=='a'?'':it.text.split('\n')[+j].trim()})}else V.c=await call('ccomment',{k:V.k,who:w,text:t,all:V.form=='all',i:V.form,t:V.c.lines.find(l=>l.i===V.form)?.t});toast('已送給萊恩團隊')}V.form=null;break}}
  draw(top)}catch(e){toast(e.message);b.disabled=false}finally{busy=false}});
 let ct;document.addEventListener('input',ev=>{const t=ev.target,p=V.p;if(t.id=='tx'){Core.follow(p,t.value);$('#bk').innerHTML=back(p);touch()}else if(t.id=='title'){p.name=t.value;touch()}
  else if(t.dataset.c){p.copy.items[+t.dataset.c].text=t.value;$('#w-'+t.dataset.c).innerHTML=warn(p,t.value);clearTimeout(ct);ct=setTimeout(()=>call('copy',{id:p.id,copy:p.copy}).catch(e=>toast(e.message)),LIVE?900:50)}});
@@ -191,5 +209,4 @@ addEventListener('beforeunload',e=>{if(dirty&&LIVE)e.preventDefault()});
 if(LIVE&&V.mode=='team')setInterval(async()=>{const p=V.p;if(document.hidden||!p||V.tab!='w'||dirty||saving||busy||$('#side')?.contains(document.activeElement))return;try{const r=await call('get',{id:p.id});if(V.p!==p||dirty||saving||busy)return;if(r.rev!==p.rev||!!r.lock!==!!p.lock){V.p=r;draw()}else{p.ops=r.ops;p.backupAt=r.backupAt;p.docUrl=r.docUrl;$('#side').innerHTML=aside(p);$('#bk').innerHTML=back(p)}}catch{}},60000);
 (async()=>{try{if(V.mode=='client')await loadClient();else if(V.mode=='team'){await loadList();if(!LIVE&&V.list.length){V.p=await call('get',{id:V.list[0].id});draw()}}else draw()}catch(e){toast(e.message)}})();
 }
-
 </script></body></html>
